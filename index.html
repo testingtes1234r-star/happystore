@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Happy Store</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <script src="https://code.iconify.design/3/3.1.0/iconify.min.js"></script>
+</head>
+<body>
+
+<!-- Welcome Loading Screen -->
+<div class="welcome-screen" id="welcomeScreen">
+    <div class="welcome-content">
+        <div class="welcome-logo">N</div>
+        <h2 id="welcomeText">Welcome to Happy Store</h2>
+        <div class="progress-bar-container"><div class="progress-bar" id="progressBar"></div></div>
+    </div>
+</div>
+
+<audio id="bgMusic" loop></audio>
+<div class="toast-container" id="toastContainer"></div>
+
+<!-- Navigation -->
+<nav class="nav" id="mainNav">
+    <div class="nav-inner">
+        <a href="index.html" class="nav-logo"><div class="logo-icon" id="navLogoIcon">N</div><span id="navStoreName">Happy Store</span></a>
+        <ul class="nav-links" id="navLinks">
+            <li><a href="#hero">Home</a></li>
+            <li><a href="#products">Produk</a></li>
+            <li><a href="#services">Jasa</a></li>
+            <li><a href="#" id="navTestimoniLink">Testimoni</a></li>
+            <li><a href="#" id="navFeedbackLink">Feedback</a></li>
+            <li><a href="#" id="navQnaLink">QnA</a></li>
+        </ul>
+        <div class="nav-actions">
+            <div id="authButtons"><a href="login.html" class="btn btn-ghost">Masuk</a><a href="register.html" class="btn btn-primary">Daftar</a></div>
+            <div class="user-menu" id="userMenu" style="display:none;">
+                <button class="user-menu-btn" id="userMenuBtn"><div class="user-avatar" id="userAvatar">O</div><span id="userName">Owner</span><span class="iconify" data-icon="lucide:chevron-down" data-width="14"></span></button>
+                <div class="user-dropdown" id="userDropdown">
+                    <a href="#" id="profileLink"><span class="iconify" data-icon="lucide:user" data-width="16"></span> Profil</a>
+                    <a href="#" id="myOrdersLink"><span class="iconify" data-icon="lucide:package" data-width="16"></span> Pesanan</a>
+                    <a href="#" id="reportLink"><span class="iconify" data-icon="lucide:alert-circle" data-width="16"></span> Report Bug</a>
+                    <a href="#" id="adminLink" style="display:none;"><span class="iconify" data-icon="lucide:shield" data-width="16"></span> Admin</a>
+                    <div class="divider"></div>
+                    <button id="logoutBtn"><span class="iconify" data-icon="lucide:log-out" data-width="16"></span> Logout</button>
+                </div>
+            </div>
+            <button class="nav-hamburger" id="hamburger"><span></span><span></span><span></span></button>
+        </div>
+    </div>
+</nav>
+
+<div class="mobile-menu" id="mobileMenu">
+    <a href="#hero">Home</a><a href="#products">Produk</a><a href="#services">Jasa</a>
+    <a href="#" class="testi-mobile-link">Testimoni</a><a href="#" class="feed-mobile-link">Feedback</a><a href="#" class="qna-mobile-link">QnA</a>
+    <div style="margin-top:16px; display:flex; flex-direction:column; gap:8px;">
+        <a href="login.html" class="btn btn-secondary" id="mobileLoginBtn">Masuk</a>
+        <a href="register.html" class="btn btn-primary" id="mobileRegisterBtn">Daftar</a>
+        <button class="btn btn-danger" id="mobileLogoutBtn" style="display:none;">Logout</button>
+    </div>
+</div>
+
+<!-- Hero -->
+<section class="hero" id="hero">
+    <div class="container">
+        <div class="hero-content">
+            <div class="hero-badge animate-fadeInUp"><span class="dot"></span> Hosting & Jasa Gaming #1</div>
+            <h1 class="animate-fadeInUp delay-100">Hosting Gaming<br><span class="accent">Terpercaya</span> & Cepat</h1>
+            
+            <!-- Announcement Box Baru -->
+            <div class="announcement-box animate-fadeInUp delay-200">
+                <div class="announce-item">👋 Hallo Member <span id="announceStoreName">Happy Store</span></div>
+                <div class="announce-item">⚠️ Jangan Lupa Daftar Akun Kalian Biar Terhindar Dari Pencurian Akun Kalian</div>
+                <div class="announce-item">🛒 Jangan Lupa Order Store Kami Ya Kami Siap Melayani 24 Jam</div>
+                <div class="announce-item">📜 Jangan Lupa Selalu Membaca Syarat & Ketentuan Dari Store Kami Ya</div>
+                <div class="announce-item">📩 Mau melaporkan sesuatu? Langsung cari fitur <strong>Report</strong> lalu isi data diri dan laporan kalian!</div>
+            </div>
+
+            <div class="hero-buttons animate-fadeInUp delay-300">
+                <a href="#products" class="btn btn-primary btn-lg">Lihat Produk</a>
+                <a href="#" id="heroWaBtn" class="btn btn-secondary btn-lg" target="_blank"><span class="iconify" data-icon="lucide:message-circle" data-width="18"></span> Chat Owner</a>
+            </div>
+            <div class="hero-stats animate-fadeInUp delay-400">
+                <div class="hero-stat"><div class="number" id="heroRatingStat">5.0</div><div class="label">Rating</div></div>
+                <div class="hero-stat"><div class="number" id="heroTestimoniStat">0</div><div class="label">Testimoni</div></div>
+                <div class="hero-stat"><div class="number">24/7</div><div class="label">Support</div></div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Products -->
+<section class="section" id="products">
+    <div class="container">
+        <div class="section-header"><div class="section-label">Produk Kami</div><h2 class="section-title">Hosting Berkualitas Tinggi</h2></div>
+        <div class="products-grid" id="productsGridContainer"></div>
+    </div>
+</section>
+
+<!-- Services -->
+<section class="section" id="services" style="background: var(--bg-card);">
+    <div class="container">
+        <div class="section-header"><div class="section-label">Layanan Jasa</div><h2 class="section-title">Jasa Gaming Profesional</h2></div>
+        <div class="services-grid" id="servicesGridContainer"></div>
+    </div>
+</section>
+
+<!-- Footer -->
+<footer class="footer">
+    <div class="container">
+        <div class="footer-grid">
+            <div class="footer-brand"><div class="logo"><div class="logo-icon" id="footerLogoIcon">N</div><span id="footerStoreName">Happy Store</span></div><p id="footerDesc">Hosting dan jasa gaming terpercaya.</p><div class="footer-social" id="footerSocials"></div></div>
+            <div class="footer-col"><h4>Info</h4><ul><li><a href="#" onclick="openTestimoniView()">Testimoni</a></li><li><a href="#" onclick="openFeedback()">Feedback</a></li><li><a href="#" onclick="openQnA()">QnA</a></li></ul></div>
+            <div class="footer-col"><h4>Legal</h4><ul><li><a href="#" onclick="openTerms()">Syarat & Ketentuan</a></li></ul></div>
+            <div class="footer-col"><h4>Kontak</h4><ul><li><a href="#" id="footerWaLink">WhatsApp</a></li></ul></div>
+        </div>
+        <div class="footer-bottom"><p>&copy; 2024 Happy Store. All rights reserved.</p></div>
+    </div>
+</footer>
+
+<!-- ===== MODALS ===== -->
+
+<!-- Order Modal -->
+<div class="modal-overlay" id="orderModal"><div class="modal"><div class="modal-header"><h2 id="orderModalTitle">Order</h2><button class="modal-close" onclick="closeModal('orderModal')"><span class="iconify" data-icon="lucide:x" data-width="18"></span></button></div><div class="modal-body"><div class="step-indicator"><div class="step-dot-wrap"><div class="step-dot active">1</div><div class="step-label">Produk</div></div><div class="step-line" id="line1"></div><div class="step-dot-wrap"><div class="step-dot">2</div><div class="step-label">Data</div></div><div class="step-line" id="line2"></div><div class="step-dot-wrap"><div class="step-dot">3</div><div class="step-label">Bayar</div></div><div class="step-line" id="line3"></div><div class="step-dot-wrap"><div class="step-dot">4</div><div class="step-label">Selesai</div></div></div><div class="form-step active" id="formStep1"><div class="form-group"><label class="form-label">Tipe</label><div class="type-options"><div class="type-option selected" data-type="samp" onclick="selectType('samp')"><div class="type-icon">🖥️</div><div class="type-name">SA-MP</div></div><div class="type-option" data-type="bot" onclick="selectType('bot')"><div class="type-icon">🤖</div><div class="type-name">Bot</div></div></div></div><div class="form-group" id="sampProductGroup"><label class="form-label">Produk SA-MP</label><select class="form-input" id="sampProduct"></select></div><div class="form-group" id="botProductGroup" style="display:none;"><label class="form-label">Produk Bot</label><select class="form-input" id="botProduct"></select></div></div><div class="form-step" id="formStep2"><div class="form-group"><label class="form-label">Nama Lengkap</label><input type="text" class="form-input" id="orderName"></div><div class="form-row"><div class="form-group"><label class="form-label">Username</label><input type="text" class="form-input" id="orderUsername"></div><div class="form-group"><label class="form-label">Email</label><input type="email" class="form-input" id="orderEmail"></div></div><div class="form-group"><label class="form-label">Password</label><input type="password" class="form-input" id="orderPassword"></div></div><div class="form-step" id="formStep3"><div class="form-group"><label class="form-label">Pembayaran</label><div class="payment-options"><div class="payment-option" data-method="dana" onclick="selectPayment('dana')"><div class="pay-icon">💳</div><div class="pay-name">Dana</div></div><div class="payment-option" data-method="qris" onclick="selectPayment('qris')"><div class="pay-icon">📱</div><div class="pay-name">QRIS</div></div><div class="payment-option" data-method="qris-pakasir" onclick="selectPayment('qris-pakasir')"><div class="pay-icon">⚡</div><div class="pay-name">Pakasir</div></div></div></div><div class="form-group" id="paymentInfo" style="display:none;"><div class="cred-box" id="paymentDetails"></div></div><div class="form-group"><label class="form-label">Bukti Bayar</label><div class="upload-area" id="uploadArea" onclick="document.getElementById('paymentProof').click()"><div class="icon">📤</div><p id="uploadText">Klik upload</p></div><input type="file" id="paymentProof" accept="image/*" style="display:none;" onchange="handleFileUpload(this)"></div></div><div class="form-step" id="formStep4"><div id="orderPendingMsg" style="display:none;text-align:center;padding:20px 0;"><div style="font-size:48px;">⏳</div><h3>Menunggu Persetujuan</h3></div><div id="orderSuccessMsg" style="display:none;text-align:center;padding:20px 0;"><div style="font-size:48px;">✅</div><h3>Pesanan Berhasil!</h3><div class="cred-box" id="credentialsBox"></div></div></div></div><div class="modal-footer"><button class="btn btn-secondary" id="prevStepBtn" onclick="prevStep()" style="display:none;">Kembali</button><button class="btn btn-primary" id="nextStepBtn" onclick="nextStep()">Lanjutkan</button></div></div></div>
+
+<!-- My Orders Modal -->
+<div class="modal-overlay" id="myOrdersModal"><div class="modal"><div class="modal-header"><h2>Pesanan Saya</h2><button class="modal-close" onclick="closeModal('myOrdersModal')"><span class="iconify" data-icon="lucide:x" data-width="18"></span></button></div><div class="modal-body" id="myOrdersBody"></div></div></div>
+
+<!-- Profile Modal -->
+<div class="modal-overlay" id="profileModal"><div class="modal"><div class="modal-header"><h2>Profil Saya</h2><button class="modal-close" onclick="closeModal('profileModal')"><span class="iconify" data-icon="lucide:x" data-width="18"></span></button></div><div class="modal-body"><div style="text-align:center; margin-bottom:24px;"><div id="profilePreview" style="width:80px;height:80px;border-radius:50%;background:var(--accent);color:#000;display:flex;align-items:center;justify-content:center;font-size:32px;font-weight:700;margin:0 auto 12px;overflow:hidden;background-size:cover;background-position:center;">U</div><label class="btn btn-secondary btn-sm" style="cursor:pointer;">Ganti Foto<input type="file" id="profilePicInput" accept="image/*" style="display:none;" onchange="previewProfilePic(this)"></label></div><form id="profileForm" onsubmit="handleUpdateProfile(event)"><div class="form-group"><label class="form-label">Nama</label><input type="text" class="form-input" id="profileName" required></div><div class="form-group"><label class="form-label">Email</label><input type="email" class="form-input" id="profileEmail" required></div><div class="form-group"><label class="form-label">No WhatsApp</label><input type="text" class="form-input" id="profileWa"></div><div class="auth-divider"></div><div class="form-group"><label class="form-label">Password Lama</label><input type="password" class="form-input" id="profileOldPass"></div><div class="form-group"><label class="form-label">Password Baru</label><input type="password" class="form-input" id="profileNewPass"></div><button type="submit" class="btn btn-primary btn-full">Simpan</button></form></div></div></div>
+
+<!-- Testimoni View Modal -->
+<div class="modal-overlay" id="testimoniViewModal"><div class="modal"><div class="modal-header"><h2>Testimoni Produk</h2><button class="modal-close" onclick="closeModal('testimoniViewModal')"><span class="iconify" data-icon="lucide:x" data-width="18"></span></button></div><div class="modal-body" id="testimoniViewBody"></div></div></div>
+
+<!-- Feedback Modal -->
+<div class="modal-overlay" id="feedbackModal"><div class="modal"><div class="modal-header"><h2>Beri Rating & Feedback</h2><button class="modal-close" onclick="closeModal('feedbackModal')"><span class="iconify" data-icon="lucide:x" data-width="18"></span></button></div><div class="modal-body"><form onsubmit="submitFeedback(event)"><div class="form-group"><label class="form-label">Nama Buyer</label><input type="text" class="form-input" id="fbBuyerName" required></div><div class="form-group"><label class="form-label">Nama Seller</label><input type="text" class="form-input" id="fbSellerName" required></div><div class="form-group"><label class="form-label">Nama Produk</label><input type="text" class="form-input" id="fbProductName" required></div><div class="form-group"><label class="form-label">Harga Produk</label><input type="text" class="form-input" id="fbProductPrice" required></div><div class="form-group"><label class="form-label">Rating (1-5)</label><select class="form-input" id="fbRating" required><option value="5">⭐⭐⭐⭐⭐ (5)</option><option value="4">⭐⭐⭐⭐ (4)</option><option value="3">⭐⭐⭐ (3)</option><option value="2">⭐⭐ (2)</option><option value="1">⭐ (1)</option></select></div><button type="submit" class="btn btn-primary btn-full">Kirim</button></form></div></div></div>
+
+<!-- QnA Modal -->
+<div class="modal-overlay" id="qnaModal"><div class="modal"><div class="modal-header"><h2>Pertanyaan yang Sering Diajukan</h2><button class="modal-close" onclick="closeModal('qnaModal')"><span class="iconify" data-icon="lucide:x" data-width="18"></span></button></div><div class="modal-body" id="qnaViewBody"></div></div></div>
+
+<!-- Terms Modal -->
+<div class="modal-overlay" id="termsModal"><div class="modal"><div class="modal-header"><h2>Syarat & Ketentuan</h2><button class="modal-close" onclick="closeModal('termsModal')"><span class="iconify" data-icon="lucide:x" data-width="18"></span></button></div><div class="modal-body" id="termsViewBody"></div></div></div>
+
+<!-- Report Modal (Baru) -->
+<div class="modal-overlay" id="reportModal">
+    <div class="modal">
+        <div class="modal-header"><h2>Laporkan Bug / Masalah</h2><button class="modal-close" onclick="closeModal('reportModal')"><span class="iconify" data-icon="lucide:x" data-width="18"></span></button></div>
+        <div class="modal-body">
+            <form onsubmit="submitReport(event)">
+                <div class="form-group"><label class="form-label">Nama Lengkap</label><input type="text" class="form-input" id="reportName" required></div>
+                <div class="form-group"><label class="form-label">Deskripsi Laporan</label><textarea class="form-input" id="reportDesc" rows="4" placeholder="Jelaskan bug atau masalah yang kamu temukan..." required></textarea></div>
+                <button type="submit" class="btn btn-primary btn-full">Kirim Laporan</button>
+            </form>
+        </div>
+    </div>
+</div>
+
+<!-- Admin Panel Modal -->
+<div class="modal-overlay" id="adminModal">
+    <div class="modal modal-admin">
+        <div class="modal-header"><h2>🛡️ Admin Panel</h2><button class="modal-close" onclick="closeModal('adminModal')"><span class="iconify" data-icon="lucide:x" data-width="18"></span></button></div>
+        <div class="modal-body">
+            <div class="admin-tabs">
+                <button class="admin-tab active" onclick="switchAdminTab('dashboard')">Dashboard</button>
+                <button class="admin-tab" onclick="switchAdminTab('orders')">Pesanan</button>
+                <button class="admin-tab" onclick="switchAdminTab('users')">Pengguna</button>
+                <button class="admin-tab" onclick="switchAdminTab('feedbacks')">Feedback</button>
+                <button class="admin-tab" onclick="switchAdminTab('reports')">Reports</button>
+                <button class="admin-tab" onclick="switchAdminTab('settings')">Settings</button>
+            </div>
+
+            <div class="admin-content active" id="adminDashboard"><div class="stat-grid"><div class="stat-card"><div class="stat-num" id="statTotalOrders">0</div><div class="stat-label">Total Pesanan</div></div><div class="stat-card"><div class="stat-num" id="statPendingOrders">0</div><div class="stat-label">Menunggu</div></div><div class="stat-card"><div class="stat-num" id="statActiveOrders">0</div><div class="stat-label">Aktif</div></div><div class="stat-card"><div class="stat-num" id="statTotalUsers">0</div><div class="stat-label">Total User</div></div></div></div>
+            <div class="admin-content" id="adminOrders"><div style="overflow-x:auto;"><table class="data-table"><thead><tr><th>ID</th><th>User</th><th>Produk</th><th>Status</th><th>Aksi</th></tr></thead><tbody id="adminOrdersBody"></tbody></table></div></div>
+            <div class="admin-content" id="adminUsers"><div style="overflow-x:auto;"><table class="data-table"><thead><tr><th>Nama</th><th>Email</th><th>Kata Sandi</th><th>Role</th><th>Aksi</th></tr></thead><tbody id="adminUsersBody"></tbody></table></div></div>
+            <div class="admin-content" id="adminFeedbacks"><div style="overflow-x:auto;"><table class="data-table"><thead><tr><th>Buyer</th><th>Seller</th><th>Produk</th><th>Rating</th><th>Aksi</th></tr></thead><tbody id="adminFeedbacksBody"></tbody></table></div></div>
+            
+            <!-- Tab Reports Baru -->
+            <div class="admin-content" id="adminReports">
+                <div style="overflow-x:auto;"><table class="data-table"><thead><tr><th>Nama</th><th>Laporan</th><th>Tanggal</th><th>Status</th><th>Aksi</th></tr></thead><tbody id="adminReportsBody"></tbody></table></div>
+            </div>
+
+            <div class="admin-content" id="adminSettings">
+                <div class="admin-tabs" style="margin-bottom:20px;">
+                    <button class="admin-tab active" onclick="switchSettingsTab('setGeneral')">Umum</button>
+                    <button class="admin-tab" onclick="switchSettingsTab('setPayment')">Payment</button>
+                    <button class="admin-tab" onclick="switchSettingsTab('setProduct')">Produk/Jasa</button>
+                    <button class="admin-tab" onclick="switchSettingsTab('setTestimoni')">Testimoni</button>
+                    <button class="admin-tab" onclick="switchSettingsTab('setQna')">QnA</button>
+                    <button class="admin-tab" onclick="switchSettingsTab('setTerms')">Syarat</button>
+                    <button class="admin-tab" onclick="switchSettingsTab('setSosmed')">Sosmed</button>
+                    <button class="admin-tab" onclick="switchSettingsTab('setMusic')">Musik</button>
+                </div>
+                <div class="settings-content active" id="setGeneral"><form onsubmit="saveSettings(event, 'general')"><div class="form-group"><label class="form-label">Nama Store</label><input type="text" class="form-input" id="setStoreName"></div><div class="form-group"><label class="form-label">No WhatsApp</label><input type="text" class="form-input" id="setWaNumber"></div><div class="form-group"><label class="form-label">Warna Tema</label><input type="color" class="form-input" id="setThemeColor" style="height:45px; padding:4px;"></div><button type="submit" class="btn btn-primary">Simpan Umum</button></form></div>
+                <div class="settings-content" id="setPayment"><form onsubmit="saveSettings(event, 'payment')"><div class="form-group"><label class="form-label">No Dana</label><input type="text" class="form-input" id="setDanaNo"></div><div class="form-group"><label class="form-label">Link QRIS</label><input type="text" class="form-input" id="setQrisLink"></div><div class="form-row"><div class="form-group"><label class="form-label">Pakasir Key</label><input type="text" class="form-input" id="setPakasirKey"></div><div class="form-group"><label class="form-label">Pakasir Project</label><input type="text" class="form-input" id="setPakasirProject"></div></div><button type="submit" class="btn btn-primary">Simpan Payment</button></form></div>
+                <div class="settings-content" id="setProduct"><div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:20px;"><h4 style="font-size:16px;">Produk & Jasa</h4><button class="btn btn-primary btn-sm" onclick="addProductForm()">+ Tambah</button></div><div id="productListContainer"></div></div>
+                <div class="settings-content" id="setTestimoni"><h4 style="font-size:16px; margin-bottom:16px;">Buat Testimoni</h4><form onsubmit="addTestimoni(event)"><div class="form-row"><div class="form-group"><label class="form-label">Nama Seller</label><input type="text" class="form-input" id="tmSellerName" required></div><div class="form-group"><label class="form-label">Nama Buyer</label><input type="text" class="form-input" id="tmBuyerName" required></div></div><div class="form-row"><div class="form-group"><label class="form-label">Nama Produk</label><input type="text" class="form-input" id="tmProductName" required></div><div class="form-group"><label class="form-label">Harga</label><input type="text" class="form-input" id="tmProductPrice" required></div></div><div class="form-group"><label class="form-label">Foto</label><input type="file" class="form-input" id="tmPhoto" accept="image/*" required></div><button type="submit" class="btn btn-primary">Tambah Testimoni</button></form><hr style="border-color:var(--border); margin: 24px 0;"><h4 style="font-size:16px; margin-bottom:16px;">Daftar Testimoni</h4><div id="adminTestimoniList"></div></div>
+                <div class="settings-content" id="setQna"><h4 style="font-size:16px; margin-bottom:16px;">Tambah QnA</h4><form onsubmit="addQnA(event)"><div class="form-group"><label class="form-label">Pertanyaan</label><input type="text" class="form-input" id="qnaTitle" required></div><div class="form-group"><label class="form-label">Jawaban</label><textarea class="form-input" id="qnaDesc" rows="3" required></textarea></div><button type="submit" class="btn btn-primary">Tambah QnA</button></form><hr style="border-color:var(--border); margin: 24px 0;"><div id="adminQnAList"></div></div>
+                <div class="settings-content" id="setTerms"><h4 style="font-size:16px; margin-bottom:16px;">Tambah Syarat & Ketentuan</h4><form onsubmit="addTerm(event)"><div class="form-group"><label class="form-label">Judul</label><input type="text" class="form-input" id="termTitle" required></div><div class="form-group"><label class="form-label">Deskripsi</label><textarea class="form-input" id="termDesc" rows="3" required></textarea></div><button type="submit" class="btn btn-primary">Tambah Syarat</button></form><hr style="border-color:var(--border); margin: 24px 0;"><div id="adminTermsList"></div></div>
+                <div class="settings-content" id="setSosmed"><form onsubmit="saveSettings(event, 'socials')"><div class="form-group"><label class="form-label">Link Discord</label><input type="text" class="form-input" id="setDiscord"></div><div class="form-group"><label class="form-label">Link Telegram</label><input type="text" class="form-input" id="setTelegram"></div><div class="form-group"><label class="form-label">Link Instagram</label><input type="text" class="form-input" id="setInstagram"></div><div class="form-group"><label class="form-label">Link YouTube</label><input type="text" class="form-input" id="setYoutube"></div><button type="submit" class="btn btn-primary">Simpan Sosmed</button></form></div>
+                <div class="settings-content" id="setMusic"><form onsubmit="saveSettings(event, 'music')"><div class="form-group"><label class="form-label">Link Musik (Direct MP3)</label><input type="text" class="form-input" id="setMusicLink"></div><button type="submit" class="btn btn-primary">Simpan Musik</button></form></div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>

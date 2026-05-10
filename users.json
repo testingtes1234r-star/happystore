@@ -1,0 +1,20 @@
+{
+  "users": [
+    {
+      "id": 1,
+      "name": "Owner",
+      "email": "owner@nusastore.com",
+      "password": "owner123",
+      "role": "owner",
+      "createdAt": "2024-01-01T00:00:00.000Z"
+    }
+  ],
+  "notes": [
+    "File ini sebagai referensi struktur data.",
+    "Data aktual disimpan di localStorage browser.",
+    "Akun owner default: owner@nusastore.com / owner123",
+    "Role: owner, seller, buyer, member",
+    "Member = role default saat register",
+    "Hanya owner yang bisa ubah role user"
+  ]
+}

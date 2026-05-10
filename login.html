@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Masuk - Happy Store</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <script src="https://code.iconify.design/3/3.1.0/iconify.min.js"></script>
+</head>
+<body>
+
+<!-- Toast -->
+<div class="toast-container" id="toastContainer"></div>
+
+<div class="auth-page">
+    <div class="auth-card">
+        <a href="index.html" class="auth-logo">
+            <div class="logo-icon">N</div>
+            Happy Store
+        </a>
+        <p class="auth-subtitle">Masuk ke akunmu untuk melanjutkan</p>
+
+        <!-- Login Form -->
+        <form id="loginForm" onsubmit="handleLogin(event)">
+            <div class="form-group">
+                <label class="form-label">Email</label>
+                <input type="email" class="form-input" id="loginEmail" placeholder="nama@email.com" required>
+            </div>
+            <div class="form-group">
+                <label class="form-label">Kata Sandi</label>
+                <input type="password" class="form-input" id="loginPassword" placeholder="Masukkan kata sandi" required>
+            </div>
+            <a href="#" class="forgot-link" onclick="showForgotPassword(event)">Lupa kata sandi?</a>
+            <button type="submit" class="btn btn-primary btn-full btn-lg">Masuk</button>
+        </form>
+
+        <!-- Forgot Password Form -->
+        <form id="forgotForm" style="display:none;" onsubmit="handleForgotStep1(event)">
+            <div style="text-align:center;margin-bottom:20px;">
+                <span class="iconify" data-icon="lucide:key-round" data-width="40" style="color:var(--accent);"></span>
+                <h3 style="margin-top:12px;font-size:18px;">Lupa Kata Sandi</h3>
+                <p style="font-size:13px;color:var(--text-secondary);margin-top:4px;">Masukkan email untuk mendapatkan kode OTP</p>
+            </div>
+            <div class="form-group">
+                <label class="form-label">Email</label>
+                <input type="email" class="form-input" id="forgotEmail" placeholder="nama@email.com" required>
+            </div>
+            <button type="submit" class="btn btn-primary btn-full" id="sendOtpForgotBtn">Kirim Kode OTP</button>
+        </form>
+
+        <!-- Reset Password Form -->
+        <form id="resetForm" style="display:none;" onsubmit="handleResetPassword(event)">
+            <div style="text-align:center;margin-bottom:20px;">
+                <span class="iconify" data-icon="lucide:shield-check" data-width="40" style="color:var(--success);"></span>
+                <h3 style="margin-top:12px;font-size:18px;">Verifikasi & Reset</h3>
+                <p style="font-size:13px;color:var(--text-secondary);margin-top:4px;">Masukkan kode OTP dan kata sandi baru</p>
+            </div>
+            <div class="form-group">
+                <label class="form-label">Kode OTP</label>
+                <input type="text" class="form-input" id="resetOtp" placeholder="6 digit kode OTP" maxlength="6" required>
+            </div>
+            <div class="form-group">
+                <label class="form-label">Kata Sandi Baru</label>
+                <input type="password" class="form-input" id="resetNewPassword" placeholder="Kata sandi baru" required>
+            </div>
+            <div class="form-group">
+                <label class="form-label">Konfirmasi Kata Sandi</label>
+                <input type="password" class="form-input" id="resetConfirmPassword" placeholder="Ulangi kata sandi" required>
+            </div>
+            <button type="submit" class="btn btn-primary btn-full">Reset Kata Sandi</button>
+        </form>
+
+        <div class="auth-link">
+            Belum punya akun? <a href="register.html">Daftar sekarang</a>
+        </div>
+        <div style="text-align:center;margin-top:12px;">
+            <a href="index.html" style="font-size:13px;color:var(--text-muted);">← Kembali ke beranda</a>
+        </div>
+    </div>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
